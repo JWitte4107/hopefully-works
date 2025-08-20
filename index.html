@@ -1,126 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ultimate Game Portal</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #111;
-      color: #fff;
-      margin: 0;
-      padding: 0;
-    }
-
-    header {
-      background-color: #1a1a1a;
-      padding: 20px;
-      text-align: center;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 2em;
-    }
-
-    #search-bar {
-      margin: 20px auto;
-      display: block;
-      width: 80%;
-      max-width: 500px;
-      padding: 10px;
-      font-size: 16px;
-      border-radius: 8px;
-      border: none;
-    }
-
-    .games-container {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 20px;
-      padding: 20px;
-    }
-
-    .game {
-      background-color: #222;
-      border-radius: 10px;
-      overflow: hidden;
-      width: 320px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.5);
-    }
-
-    .game iframe {
-      width: 100%;
-      height: 480px;
-      border: none;
-    }
-
-    .game-title {
-      padding: 10px;
-      text-align: center;
-      font-size: 18px;
-      font-weight: bold;
-      background-color: #333;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Epic Game Portal</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0d0d0d;
+    color: #fff;
+  }
+  header {
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(90deg, #ff4d4d, #ff9900);
+  }
+  header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+  }
+  #search-bar {
+    margin-top: 1rem;
+    padding: 0.8rem 1rem;
+    width: 80%;
+    max-width: 400px;
+    border-radius: 10px;
+    border: none;
+    font-size: 1rem;
+  }
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    padding: 2rem;
+  }
+  .game-card {
+    background: #1a1a1a;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .game-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #ff9900;
+  }
+  .game-title {
+    text-align: center;
+    font-weight: bold;
+    padding: 0.8rem;
+    background: #222;
+    font-size: 1.1rem;
+  }
+  .game-card iframe {
+    width: 100%;
+    height: 480px;
+    border: none;
+  }
+</style>
 </head>
 <body>
 
-  <header>
-    <h1>Ultimate Game Portal</h1>
-    <input type="text" id="search-bar" placeholder="Search games...">
-  </header>
+<header>
+  <h1>Epic Game Portal</h1>
+  <input type="text" id="search-bar" placeholder="Search your game...">
+</header>
 
-  <div class="games-container" id="games-container">
-    
-    <!-- Superhot -->
-    <div class="game" data-title="Superhot">
-      <div class="game-title">Superhot</div>
-      <iframe src="https://superhotgame.com/play/" allowfullscreen></iframe>
-    </div>
+<div class="games-grid" id="games-container">
 
-    <!-- Gunspin -->
-    <div class="game" data-title="Gunspin">
-      <div class="game-title">Gunspin</div>
-      <iframe src="https://ubg365.github.io/gunspin/play.html" allowfullscreen></iframe>
-    </div>
-
-    <!-- Paper.io 2 -->
-    <div class="game" data-title="Paper.io 2">
-      <div class="game-title">Paper.io 2</div>
-      <iframe src="https://paper-io-2.io/" allowfullscreen></iframe>
-    </div>
-
-    <!-- Slither.io -->
-    <div class="game" data-title="Slither.io">
-      <div class="game-title">Slither.io</div>
-      <iframe src="https://slither.io/" allowfullscreen></iframe>
-    </div>
-
-    <!-- 1v1.LOL -->
-    <div class="game" data-title="1v1.LOL">
-      <div class="game-title">1v1.LOL</div>
-      <iframe src="https://1v1.lol/" allowfullscreen></iframe>
-    </div>
-
-    <!-- Add more games here -->
-    
+  <div class="game-card" data-title="Superhot">
+    <div class="game-title">Superhot</div>
+    <iframe src="https://superhotgame.com/play/" allowfullscreen></iframe>
   </div>
 
-  <script>
-    const searchBar = document.getElementById('search-bar');
-    const games = Array.from(document.getElementsByClassName('game'));
+  <div class="game-card" data-title="Gunspin">
+    <div class="game-title">Gunspin</div>
+    <iframe src="https://ubg365.github.io/gunspin/play.html" allowfullscreen></iframe>
+  </div>
 
-    searchBar.addEventListener('input', function() {
-      const query = this.value.toLowerCase();
-      games.forEach(game => {
-        const title = game.getAttribute('data-title').toLowerCase();
-        game.style.display = title.includes(query) ? 'block' : 'none';
-      });
+  <div class="game-card" data-title="Paper.io 2">
+    <div class="game-title">Paper.io 2</div>
+    <iframe src="https://paper-io-2.io/" allowfullscreen></iframe>
+  </div>
+
+  <div class="game-card" data-title="Slither.io">
+    <div class="game-title">Slither.io</div>
+    <iframe src="https://slither.io/" allowfullscreen></iframe>
+  </div>
+
+</div>
+
+<script>
+  const searchBar = document.getElementById('search-bar');
+  const games = document.querySelectorAll('.game-card');
+
+  searchBar.addEventListener('input', () => {
+    const query = searchBar.value.toLowerCase();
+    games.forEach(game => {
+      const title = game.dataset.title.toLowerCase();
+      game.style.display = title.includes(query) ? 'block' : 'none';
     });
-  </script>
+  });
+</script>
 
 </body>
 </html>
